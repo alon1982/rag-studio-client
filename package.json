@@ -1,0 +1,74 @@
+{
+  "name": "rag-studio-client",
+  "version": "1.1.2",
+  "description": "买家秀生成工作台（桌面客户端）",
+  "main": "electron/main.js",
+  "author": "RAG Studio",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "dev:electron": "cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .",
+    "build": "vite build",
+    "dist:dir": "vite build && electron-builder --dir",
+    "dist:win": "vite build && electron-builder --win",
+    "dist:mac": "vite build && electron-builder --mac"
+  },
+  "build": {
+    "appId": "com.ragstudio.client",
+    "productName": "RAG Studio",
+    "directories": {
+      "output": "release-v13"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "resources/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signAndEditExecutable": false
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "identity": null
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "allowElevation": true
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://rag-studio-d6gesp7p648900afc-1251168297.tcloudbaseapp.com/download/"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "@vitejs/plugin-vue": "^5.1.4",
+    "cross-env": "^7.0.3",
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "element-plus": "^2.9.1",
+    "pinia": "^2.3.0",
+    "vite": "^5.4.11",
+    "vue": "^3.5.13"
+  }
+}

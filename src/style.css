@@ -1,0 +1,15 @@
+html.dark {
+  --el-bg-color: #171e2b;
+  --el-bg-color-overlay: #1d2636;
+  --el-fill-color-blank: #171e2b;
+  --el-border-color: #2c3852;
+  --el-text-color-primary: #e6ebf3;
+}
+html, body, #app { height: 100%; margin: 0; }
+body {
+  background: #10151f;
+  color: #e6ebf3;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  overflow: hidden;
+}
+.mono { font-family: Consolas, Menlo, monospace; }
